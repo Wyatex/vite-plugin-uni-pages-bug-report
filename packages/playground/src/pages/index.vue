@@ -1,7 +1,25 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import Counter from '@/components/Counter.vue'
+import { isMpWeixin, isH5 } from '@uni-helper/uni-env'
 
+definePage(() => {
+    let title = 'hello world';
+
+    // 条件编译
+    if (isMpWeixin) {
+        title += ': MP Weixin';
+    }
+    if (isH5) {
+        title += ': H5';
+    }
+
+    return {
+        style: {
+            navigationBarTitleText: title,
+        },
+    };
+});
 const title = ref('Hello')
 function nav() {
   uni.navigateTo({
